@@ -1,0 +1,4 @@
+appscript>=1.1.0
+pandas>=1.3.0
+pillow>=8.0.0
+
