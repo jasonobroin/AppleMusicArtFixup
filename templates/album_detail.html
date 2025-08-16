@@ -6,6 +6,33 @@
     <h2>{{ album_info.album }}</h2>
     <h3>{{ album_info.artist }}</h3>
     
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+    
+    {% if applied %}
+        <div class="applied-notice">
+            <p>✅ Artwork has been applied to this album</p>
+        </div>
+    {% endif %}
+
+    {% if applied %}
+        <form action="{{ url_for('clear_artwork_status', album_key=album_key) }}" method="post" class="clear-artwork-form">
+            <button type="submit" class="clear-artwork-btn">
+                Clear "Artwork Applied" Status
+            </button>
+        </form>
+        <p class="info-text">
+            Clearing the status will allow you to apply new artwork. It will not remove the actual artwork from your music files.
+        </p>
+    {% endif %}
+
     <div class="detail-view">
         {% if album_info.results and album_info.results|length > 0 %}
             <div class="artwork-options">
@@ -21,6 +48,28 @@
                             {% if artwork.genre %}
                                 <div><strong>Genre:</strong> {{ artwork.genre }}</div>
                             {% endif %}
+
+                            <!-- Manual Download Options -->
+                            <div class="button-group">
+                                <a href="{{ url_for('download_artwork', album_key=album_key, artwork_url=artwork.artwork_url) }}"
+                                   class="download-button">
+                                   Download
+                                </a>
+
+                                <form action="{{ url_for('save_to_desktop', album_key=album_key) }}" method="post" style="display: inline;">
+                                    <input type="hidden" name="artwork_url" value="{{ artwork.artwork_url }}">
+                                    <button type="submit" class="desktop-button">
+                                        Save to Desktop
+                                    </button>
+                                </form>
+                            </div>
+
+                            <form action="{{ url_for('apply_artwork_route', album_key=album_key) }}" method="post">
+                                <input type="hidden" name="artwork_url" value="{{ artwork.artwork_url }}">
+                                <button type="submit" class="apply-button" {% if applied %}disabled{% endif %}>
+                                    {% if applied %}Applied{% else %}Apply This Artwork{% endif %}
+                                </button>
+                            </form>
                         </div>
                     </div>
                 {% endfor %}

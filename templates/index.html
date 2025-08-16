@@ -1,15 +1,21 @@
 {% extends "base.html" %}
 {% block content %}
-    <p>Found {{ artwork_results|length }} albums missing cover art.</p>
+    <p>Found {{ artwork_results|length }} albums missing cover art. 
+       {{ applied_artwork|length }} albums have had artwork applied.</p>
     
     <div class="albums">
         {% for album_key, info in artwork_results.items() %}
-            <div class="album">
+            <div class="album {% if album_key in applied_artwork %}applied{% endif %}">
                 <div class="album-title">{{ info.album }}</div>
                 <div class="album-artist">{{ info.artist }}</div>
                 {% if info.results and info.results|length > 0 %}
                     <img src="{{ info.results[0].artwork_url }}" alt="{{ info.album }} cover">
-                    <a href="{{ url_for('album_detail', album_key=album_key) }}">View {{ info.results|length }} artwork options</a>
+                    <a href="{{ url_for('album_detail', album_key=album_key) }}">
+                        View {{ info.results|length }} artwork options
+                    </a>
+                    {% if album_key in applied_artwork %}
+                        <div class="applied-badge">✅ Artwork Applied</div>
+                    {% endif %}
                 {% else %}
                     <div class="no-artwork">No artwork found</div>
                 {% endif %}

@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html>
 <head>
+   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+   <script src="{{ url_for('static', filename='script.js') }}" defer></script>
     <title>{% block title %}Album Artwork Finder{% endblock %}</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +10,8 @@
         body { font-family: Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; }
         h1 { color: #333; }
         .albums { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
-        .album { border: 1px solid #ddd; border-radius: 5px; padding: 15px; }
+        .album { border: 1px solid #ddd; border-radius: 5px; padding: 15px; position: relative; }
+        .album.applied { border-color: #4CAF50; background-color: #f8fff8; }
         .album img { max-width: 100%; height: auto; display: block; margin-bottom: 10px; }
         .album-title { font-weight: bold; font-size: 18px; margin-bottom: 5px; }
         .album-artist { color: #555; margin-bottom: 10px; }
@@ -19,6 +22,60 @@
         .artwork-metadata { margin-top: 10px; font-size: 14px; color: #555; }
         .back-link { display: inline-block; margin-bottom: 20px; color: #007bff; text-decoration: none; }
         .back-link:hover { text-decoration: underline; }
+        .applied-badge { 
+            position: absolute; 
+            top: -10px; 
+            right: -10px; 
+            background-color: #4CAF50; 
+            color: white; 
+            padding: 5px 10px; 
+            border-radius: 20px; 
+            font-size: 12px; 
+        }
+        .apply-button {
+            display: block;
+            margin-top: 10px;
+            padding: 8px 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+        }
+        .apply-button:hover {
+            background-color: #45a049;
+        }
+        .apply-button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        .flash-messages {
+            margin-bottom: 20px;
+        }
+        .flash-message {
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        .flash-message.success {
+            background-color: #dff0d8;
+            color: #3c763d;
+            border: 1px solid #d6e9c6;
+        }
+        .flash-message.error {
+            background-color: #f2dede;
+            color: #a94442;
+            border: 1px solid #ebccd1;
+        }
+        .applied-notice {
+            background-color: #dff0d8;
+            color: #3c763d;
+            border: 1px solid #d6e9c6;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
     </style>
 </head>
 <body>
