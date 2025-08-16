@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ album_info.album }} - Artwork Options{% endblock %}
+{% block content %}
+    <a href="{{ url_for('index') }}" class="back-link">← Back to all albums</a>
+    
+    <h2>{{ album_info.album }}</h2>
+    <h3>{{ album_info.artist }}</h3>
+    
+    <div class="detail-view">
+        {% if album_info.results and album_info.results|length > 0 %}
+            <div class="artwork-options">
+                {% for artwork in album_info.results %}
+                    <div class="artwork-option">
+                        <img src="{{ artwork.artwork_url }}" alt="{{ album_info.album }} cover">
+                        <div class="artwork-metadata">
+                            <div><strong>Album:</strong> {{ artwork.album }}</div>
+                            <div><strong>Artist:</strong> {{ artwork.artist }}</div>
+                            {% if artwork.release_date %}
+                                <div><strong>Released:</strong> {{ artwork.release_date[:4] }}</div>
+                            {% endif %}
+                            {% if artwork.genre %}
+                                <div><strong>Genre:</strong> {{ artwork.genre }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No artwork options found for this album.</p>
+        {% endif %}
+    </div>
+{% endblock %}

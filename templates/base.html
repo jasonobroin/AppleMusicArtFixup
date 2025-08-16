@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Album Artwork Finder{% endblock %}</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; }
+        .albums { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .album { border: 1px solid #ddd; border-radius: 5px; padding: 15px; }
+        .album img { max-width: 100%; height: auto; display: block; margin-bottom: 10px; }
+        .album-title { font-weight: bold; font-size: 18px; margin-bottom: 5px; }
+        .album-artist { color: #555; margin-bottom: 10px; }
+        .no-artwork { background-color: #f8f8f8; padding: 30px; text-align: center; color: #999; }
+        .detail-view .artwork-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+        .artwork-option { border: 1px solid #ddd; border-radius: 5px; padding: 15px; }
+        .artwork-option img { max-width: 100%; height: auto; }
+        .artwork-metadata { margin-top: 10px; font-size: 14px; color: #555; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #007bff; text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h1>Album Artwork Finder</h1>
+    {% block content %}{% endblock %}
+</body>
+</html>
